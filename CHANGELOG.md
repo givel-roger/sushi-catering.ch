@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.7.2
+- Partner: Logo GSZ GabelStapler-Zentrum ergänzt (ohne Link, Webadresse noch offen)
+
 ## v2.7.1
 - Kontaktformular: Captcha als Sicherheitsfrage (kleine Rechenaufgabe), vom Server geprüft, jede Frage nur einmal gültig.
   Ohne Drittanbieter, keine Daten an Google/Cloudflare.
