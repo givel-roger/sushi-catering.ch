@@ -2,6 +2,8 @@
 
 ## v2.7.2
 - Partner: Logo GSZ GabelStapler-Zentrum ergänzt (ohne Link, Webadresse noch offen)
+- next 16.4.6 nach GitHub übernommen: war am 21.11. von einer anderen Sitzung nur auf dem Server
+  eingespielt worden (Sicherheitsupdate), Lockfile aus dem laufenden Container übernommen
 
 ## v2.7.1
 - Kontaktformular: Captcha als Sicherheitsfrage (kleine Rechenaufgabe), vom Server geprüft, jede Frage nur einmal gültig.
