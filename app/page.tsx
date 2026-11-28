@@ -1046,7 +1046,9 @@ export default function Home() {
             <a href="https://www.lu.ch/verwaltung/finanzdepartement/dienststelle_lawi/swisslos_sportfonds/swisslos_kultur" target="_blank" rel="noopener noreferrer" className="opacity-70 hover:opacity-100 transition-opacity">
               <img src="/images/partner-kulturfoerderung-new.jpg" alt="Kanton Luzern Kulturförderung" className="h-10 sm:h-12 w-auto" />
             </a>
-            <img src="/images/partner-gabelstapler-zentrum.png" alt="GSZ GabelStapler-Zentrum" className="h-20 sm:h-24 w-auto rounded-full" />
+            <a href="https://gabelstapler-zentrum.ch" target="_blank" rel="noopener noreferrer" className="opacity-70 hover:opacity-100 transition-opacity">
+              <img src="/images/partner-gabelstapler-zentrum.png" alt="GSZ GabelStapler-Zentrum" className="h-20 sm:h-24 w-auto rounded-full" />
+            </a>
           </div>
         </div>
       </section>
@@ -1090,7 +1092,7 @@ export default function Home() {
             </Link>
           </div>
 
-          <p className="text-center text-white/25 text-[10px] mt-8">v2.7.2</p>
+          <p className="text-center text-white/25 text-[10px] mt-8">v2.7.3</p>
         </div>
       </footer>
     </div>

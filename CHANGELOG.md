@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.7.3
+- Partner: Logo GSZ GabelStapler-Zentrum verlinkt auf https://gabelstapler-zentrum.ch
+
 ## v2.7.2
 - Partner: Logo GSZ GabelStapler-Zentrum ergänzt (ohne Link, Webadresse noch offen)
 - next 16.4.6 nach GitHub übernommen: war am 21.11. von einer anderen Sitzung nur auf dem Server
