@@ -35,3 +35,7 @@
   Echter Mailversand live NICHT getestet (keine Testmail ans Sekretariat ausgeloest).
 2026-11-14 05:59 | v2.7.1 | weihnachtsmarkt-luzern.com | Server 8 (65.108.4.141) | Docker OK, Health Check 200, Captcha (Rechenaufgabe) im Kontaktformular
   Live geprueft: neue Frage pro Abruf, no-store, falsche Antwort -> 400. Richtige Antwort live nicht gesendet (keine Testmail ans Sekretariat).
+2026-11-28 07:31 | v2.7.2 | weihnachtsmarkt-luzern.com | Server 8 (65.108.4.141) | Docker OK, Health Check 200, next 16.4.6 im Container
+  Partner-Logo GSZ GabelStapler-Zentrum. Hinweis: next 16.4.6 war am 21.11. von einer anderen Sitzung nur auf dem Server eingespielt
+  (nicht auf GitHub, kein Log-Eintrag). Beim rsync kurz auf 16.4.5 zurueckgesetzt, NICHT gebaut; Lockfile aus dem laufenden
+  Container nach GitHub uebernommen (Commit 0a9a1ae), dann gebaut.
