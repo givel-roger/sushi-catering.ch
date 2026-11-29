@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 
-interface Lead {
+type Lead = {
   id: string;
   stelle: string;
   name: string;
@@ -12,199 +12,251 @@ interface Lead {
   score: number;
   scoreLabel: string;
   source: string;
+  medium: string;
   status: string;
   notes: string;
   createdAt: string;
-  updatedAt?: string;
-}
+};
 
-const STATUS_OPTIONS = [
-  { value: "neu", label: "Neu", color: "#0a7be0", bg: "rgba(10,123,224,.1)" },
-  { value: "kontaktiert", label: "Kontaktiert", color: "#c8a44e", bg: "rgba(200,164,78,.12)" },
-  { value: "interview", label: "Interview", color: "#8B1A1A", bg: "rgba(139,26,26,.1)" },
-  { value: "angebot", label: "Angebot", color: "#16a34a", bg: "rgba(22,163,74,.1)" },
-  { value: "eingestellt", label: "Eingestellt", color: "#16a34a", bg: "rgba(22,163,74,.15)" },
-  { value: "abgelehnt", label: "Abgelehnt", color: "#64748b", bg: "rgba(100,116,139,.1)" },
-];
+const STATUS_LABELS: Record<string, { label: string; color: string }> = {
+  neu: { label: "Neu", color: "bg-blue-100 text-blue-800" },
+  kontaktiert: { label: "Kontaktiert", color: "bg-yellow-100 text-yellow-800" },
+  gespraech: { label: "Gespräch", color: "bg-purple-100 text-purple-800" },
+  eingestellt: { label: "Eingestellt", color: "bg-green-100 text-green-800" },
+  abgesagt: { label: "Abgesagt", color: "bg-red-100 text-red-800" },
+};
 
-function ScoreBadge({ score, label }: { score: number; label: string }) {
-  const color = score >= 70 ? "#16a34a" : score >= 45 ? "#0a7be0" : "#d97706";
+function ScoreBadge({ score }: { score: number }) {
+  let color = "bg-red-100 text-red-700";
+  if (score >= 70) color = "bg-green-100 text-green-700";
+  else if (score >= 50) color = "bg-yellow-100 text-yellow-700";
+  else if (score >= 30) color = "bg-orange-100 text-orange-700";
   return (
-    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[12px] font-bold" style={{ color, background: `${color}15` }}>
-      <span className="w-2 h-2 rounded-full" style={{ background: color }} />
-      {score} — {label}
+    <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold ${color}`}>
+      {score}%
     </span>
   );
 }
 
 export default function Cockpit() {
-  const [leads, setLeads] = useState<Lead[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [key, setKey] = useState("");
+  const [loggedIn, setLoggedIn] = useState(false);
+  const [data, setData] = useState<Lead[]>([]);
+  const [loading, setLoading] = useState(false);
   const [selected, setSelected] = useState<Lead | null>(null);
-  const [filter, setFilter] = useState("alle");
+  const [sortBy, setSortBy] = useState<"score" | "date">("score");
 
-  const fetchLeads = useCallback(async () => {
+  const load = useCallback(async () => {
+    setLoading(true);
     try {
-      const res = await fetch("/api/leads");
-      const data = await res.json();
-      setLeads(data);
-    } catch { /* ignore */ }
-    setLoading(false);
+      const res = await fetch(`/api/lead?key=${encodeURIComponent(key)}`);
+      if (!res.ok) throw new Error();
+      const json = await res.json();
+      setData(json);
+      setLoggedIn(true);
+    } catch {
+      alert("Zugriff verweigert oder Fehler.");
+    } finally {
+      setLoading(false);
+    }
+  }, [key]);
+
+  useEffect(() => {
+    const stored = typeof window !== "undefined" ? sessionStorage.getItem("cockpit_key") : null;
+    if (stored) {
+      setKey(stored);
+    }
   }, []);
 
-  useEffect(() => { fetchLeads(); }, [fetchLeads]);
-
-  async function updateLead(id: string, updates: { status?: string; notes?: string }) {
-    try {
-      const res = await fetch("/api/leads", {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id, ...updates }),
-      });
-      const updated = await res.json();
-      setLeads(ls => ls.map(l => l.id === id ? updated : l));
-      if (selected?.id === id) setSelected(updated);
-    } catch { /* ignore */ }
+  async function updateStatus(id: string, status: string) {
+    await fetch(`/api/lead?key=${encodeURIComponent(key)}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id, status }),
+    });
+    load();
   }
 
-  const filtered = filter === "alle" ? leads : leads.filter(l => l.status === filter);
-  const counts = leads.reduce((acc, l) => { acc[l.status] = (acc[l.status] || 0) + 1; return acc; }, {} as Record<string, number>);
+  function handleLogin(e: React.FormEvent) {
+    e.preventDefault();
+    sessionStorage.setItem("cockpit_key", key);
+    load();
+  }
+
+  const sorted = [...data].sort((a, b) => {
+    if (sortBy === "score") return b.score - a.score;
+    return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+  });
+
+  const stats = {
+    total: data.length,
+    neu: data.filter(d => d.status === "neu").length,
+    avgScore: data.length ? Math.round(data.reduce((s, d) => s + d.score, 0) / data.length) : 0,
+    top: data.filter(d => d.score >= 70).length,
+  };
+
+  if (!loggedIn) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center p-5">
+        <form onSubmit={handleLogin} className="bg-white rounded-2xl shadow-lg p-8 w-full max-w-sm">
+          <h1 className="text-2xl font-bold text-gray-900 mb-2">Cockpit</h1>
+          <p className="text-gray-500 text-sm mb-6">Bewerbungen für Teamleiter Operativer Einkauf</p>
+          <input
+            type="password"
+            value={key}
+            onChange={(e) => setKey(e.target.value)}
+            placeholder="Zugangscode"
+            className="w-full border-2 border-gray-200 rounded-lg px-4 py-3 mb-4 focus:outline-none focus:border-blue-500"
+          />
+          <button type="submit" disabled={loading} className="w-full bg-gray-900 text-white py-3 rounded-lg font-medium hover:bg-gray-800 transition-colors cursor-pointer">
+            {loading ? "..." : "Anmelden"}
+          </button>
+        </form>
+      </div>
+    );
+  }
 
   return (
-    <div className="min-h-screen" style={{ background: "#f4f8fc", fontFamily: "'Inter', system-ui, sans-serif", color: "#1a1a2e" }}>
-      {/* Header */}
-      <header className="sticky top-0 z-50 border-b" style={{ background: "rgba(255,255,255,.92)", backdropFilter: "blur(12px)", borderColor: "#e4ebf3" }}>
-        <div className="max-w-[1400px] mx-auto px-5 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <span className="w-9 h-9 rounded-xl grid place-items-center font-bold text-base" style={{ background: "#8B1A1A", color: "#fff" }}>B</span>
-            <div>
-              <span className="font-semibold text-[15px]" style={{ color: "#8B1A1A" }}>Bewerbungs-Cockpit</span>
-              <span className="block text-[11px]" style={{ color: "#5b6b7c" }}>Teamleiter Operativer Einkauf</span>
-            </div>
-          </div>
-          <div className="flex items-center gap-3">
-            <span className="text-[13px] font-medium px-3 py-1.5 rounded-full" style={{ background: "rgba(139,26,26,.08)", color: "#8B1A1A" }}>
-              {leads.length} Bewerbungen
-            </span>
-            <a href="/" className="text-[13px] font-semibold px-3 py-1.5 rounded-full no-underline" style={{ background: "#8B1A1A", color: "#fff" }}>Zur Stelle</a>
-          </div>
+    <div className="min-h-screen bg-gray-50">
+      <nav className="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
+        <div>
+          <h1 className="text-lg font-bold text-gray-900">Bewerbungs-Cockpit</h1>
+          <p className="text-xs text-gray-500">Teamleiter Operativer Einkauf · Confiserie Bachmann</p>
         </div>
-      </header>
+        <div className="flex items-center gap-4">
+          <button onClick={load} className="text-sm text-gray-600 hover:text-gray-900 cursor-pointer">&#8635; Aktualisieren</button>
+          <button onClick={() => { setLoggedIn(false); sessionStorage.removeItem("cockpit_key"); }} className="text-sm text-red-600 hover:text-red-800 cursor-pointer">Abmelden</button>
+        </div>
+      </nav>
 
-      <div className="max-w-[1400px] mx-auto px-5 py-8">
-        {/* Stats */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3 mb-8">
-          <button onClick={() => setFilter("alle")} className="bg-white rounded-2xl p-4 cursor-pointer text-left transition-all" style={{ border: `2px solid ${filter === "alle" ? "#8B1A1A" : "#e4ebf3"}`, boxShadow: "0 4px 12px -4px rgba(0,0,0,.08)" }}>
-            <div className="text-[28px] font-bold">{leads.length}</div>
-            <div className="text-[13px] font-medium" style={{ color: "#5b6b7c" }}>Gesamt</div>
-          </button>
-          {STATUS_OPTIONS.map(s => (
-            <button key={s.value} onClick={() => setFilter(s.value)} className="bg-white rounded-2xl p-4 cursor-pointer text-left transition-all" style={{ border: `2px solid ${filter === s.value ? s.color : "#e4ebf3"}`, boxShadow: "0 4px 12px -4px rgba(0,0,0,.08)" }}>
-              <div className="text-[28px] font-bold" style={{ color: s.color }}>{counts[s.value] || 0}</div>
-              <div className="text-[13px] font-medium" style={{ color: "#5b6b7c" }}>{s.label}</div>
-            </button>
+      <div className="max-w-[1400px] mx-auto p-6">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+          {[
+            { label: "Total Bewerbungen", val: stats.total, color: "text-gray-900" },
+            { label: "Neue", val: stats.neu, color: "text-blue-600" },
+            { label: "Ø Score", val: `${stats.avgScore}%`, color: "text-yellow-600" },
+            { label: "Top-Kandidaten (≥70%)", val: stats.top, color: "text-green-600" },
+          ].map((s) => (
+            <div key={s.label} className="bg-white rounded-xl p-5 border border-gray-200">
+              <p className="text-xs text-gray-500 mb-1">{s.label}</p>
+              <p className={`text-2xl font-bold ${s.color}`}>{s.val}</p>
+            </div>
           ))}
         </div>
 
-        {loading ? (
-          <div className="text-center py-20 text-[17px]" style={{ color: "#5b6b7c" }}>Lade Bewerbungen...</div>
-        ) : filtered.length === 0 ? (
-          <div className="text-center py-20">
-            <div className="text-[48px] mb-4">📭</div>
-            <div className="text-[17px] font-semibold mb-2">Noch keine Bewerbungen</div>
-            <p className="text-[15px]" style={{ color: "#5b6b7c" }}>Sobald sich jemand bewirbt, erscheinen die Bewerbungen hier.</p>
+        <div className="flex items-center justify-between mb-4">
+          <p className="text-sm text-gray-600">{data.length} Bewerbung{data.length !== 1 ? "en" : ""}</p>
+          <div className="flex gap-2">
+            <button onClick={() => setSortBy("score")} className={`text-xs px-3 py-1.5 rounded-full cursor-pointer ${sortBy === "score" ? "bg-gray-900 text-white" : "bg-gray-100 text-gray-600"}`}>Nach Score</button>
+            <button onClick={() => setSortBy("date")} className={`text-xs px-3 py-1.5 rounded-full cursor-pointer ${sortBy === "date" ? "bg-gray-900 text-white" : "bg-gray-100 text-gray-600"}`}>Nach Datum</button>
           </div>
-        ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_420px] gap-6">
-            {/* List */}
-            <div className="space-y-3">
-              {filtered.map(lead => (
-                <button key={lead.id} onClick={() => setSelected(lead)}
-                  className="w-full text-left bg-white rounded-2xl p-5 cursor-pointer transition-all"
-                  style={{ border: `2px solid ${selected?.id === lead.id ? "#8B1A1A" : "#e4ebf3"}`, boxShadow: "0 4px 12px -4px rgba(0,0,0,.08)" }}>
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <div className="font-semibold text-[16px] mb-1">{lead.name}</div>
-                      <div className="text-[13px] mb-2" style={{ color: "#5b6b7c" }}>{lead.email} · {lead.phone}</div>
-                      <div className="flex flex-wrap gap-2">
-                        <ScoreBadge score={lead.score} label={lead.scoreLabel} />
-                        {lead.data?.Erfahrung && <span className="text-[12px] px-2 py-0.5 rounded-full" style={{ background: "#f0f4f8", color: "#5b6b7c" }}>{lead.data.Erfahrung}</span>}
-                        {lead.data?.["Führungserfahrung"] && <span className="text-[12px] px-2 py-0.5 rounded-full" style={{ background: "#f0f4f8", color: "#5b6b7c" }}>{lead.data["Führungserfahrung"]}</span>}
-                      </div>
-                    </div>
-                    <div className="text-right shrink-0">
-                      <span className="inline-block text-[12px] font-semibold px-2.5 py-1 rounded-full" style={{ color: STATUS_OPTIONS.find(s => s.value === lead.status)?.color || "#5b6b7c", background: STATUS_OPTIONS.find(s => s.value === lead.status)?.bg || "#f0f4f8" }}>
-                        {STATUS_OPTIONS.find(s => s.value === lead.status)?.label || lead.status}
-                      </span>
-                      <div className="text-[12px] mt-1.5" style={{ color: "#5b6b7c" }}>
-                        {new Date(lead.createdAt).toLocaleDateString("de-CH", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" })}
-                      </div>
-                    </div>
-                  </div>
-                </button>
-              ))}
+        </div>
+
+        <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
+          {sorted.length === 0 ? (
+            <div className="p-12 text-center text-gray-400">Noch keine Bewerbungen eingegangen.</div>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="bg-gray-50 text-left text-xs text-gray-500 uppercase tracking-wider">
+                    <th className="px-4 py-3">Score</th>
+                    <th className="px-4 py-3">Name</th>
+                    <th className="px-4 py-3">E-Mail</th>
+                    <th className="px-4 py-3">Telefon</th>
+                    <th className="px-4 py-3">Erfahrung</th>
+                    <th className="px-4 py-3">Status</th>
+                    <th className="px-4 py-3">Datum</th>
+                    <th className="px-4 py-3"></th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-100">
+                  {sorted.map((b) => (
+                    <tr key={b.id} className="hover:bg-gray-50 transition-colors">
+                      <td className="px-4 py-3"><ScoreBadge score={b.score} /></td>
+                      <td className="px-4 py-3 font-medium text-gray-900">{b.name}</td>
+                      <td className="px-4 py-3 text-gray-600">{b.email}</td>
+                      <td className="px-4 py-3 text-gray-600">{b.phone}</td>
+                      <td className="px-4 py-3 text-gray-600">{b.data?.Erfahrung || "—"}</td>
+                      <td className="px-4 py-3">
+                        <span className={`inline-block px-2 py-0.5 rounded-full text-xs font-medium ${STATUS_LABELS[b.status]?.color || "bg-gray-100 text-gray-600"}`}>
+                          {STATUS_LABELS[b.status]?.label || b.status}
+                        </span>
+                      </td>
+                      <td className="px-4 py-3 text-gray-400 text-xs">{new Date(b.createdAt).toLocaleDateString("de-CH")}</td>
+                      <td className="px-4 py-3">
+                        <button onClick={() => setSelected(b)} className="text-blue-600 hover:text-blue-800 text-xs cursor-pointer">Details</button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {selected && (
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4" onClick={() => setSelected(null)}>
+          <div className="bg-white rounded-2xl p-8 max-w-lg w-full max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-start justify-between mb-6">
+              <div>
+                <h2 className="text-xl font-bold text-gray-900">{selected.name}</h2>
+                <p className="text-sm text-gray-500">{selected.email} · {selected.phone}</p>
+              </div>
+              <ScoreBadge score={selected.score} />
             </div>
 
-            {/* Detail Panel */}
-            {selected && (
-              <div className="bg-white rounded-2xl p-6 h-fit sticky top-24" style={{ border: "1px solid #e4ebf3", boxShadow: "0 8px 24px -12px rgba(0,0,0,.12)" }}>
-                <div className="flex items-start justify-between mb-4">
-                  <div>
-                    <h2 className="font-bold text-[20px]">{selected.name}</h2>
-                    <p className="text-[13px]" style={{ color: "#5b6b7c" }}>{selected.email}</p>
-                    <p className="text-[13px]" style={{ color: "#5b6b7c" }}>{selected.phone}</p>
-                  </div>
-                  <ScoreBadge score={selected.score} label={selected.scoreLabel} />
-                </div>
-
-                {/* Status */}
-                <div className="mb-5">
-                  <label className="block text-[12px] font-bold tracking-[.06em] uppercase mb-2" style={{ color: "#5b6b7c" }}>Status</label>
-                  <div className="flex flex-wrap gap-2">
-                    {STATUS_OPTIONS.map(s => (
-                      <button key={s.value} onClick={() => updateLead(selected.id, { status: s.value })}
-                        className="text-[13px] font-semibold px-3 py-1.5 rounded-full cursor-pointer border-none transition-all"
-                        style={{ background: selected.status === s.value ? s.color : s.bg, color: selected.status === s.value ? "#fff" : s.color }}>
-                        {s.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Details */}
-                <div className="mb-5">
-                  <label className="block text-[12px] font-bold tracking-[.06em] uppercase mb-2" style={{ color: "#5b6b7c" }}>Angaben</label>
-                  <div className="rounded-xl p-3" style={{ background: "#f4f8fc", border: "1px solid #e4ebf3" }}>
-                    {Object.entries(selected.data || {}).filter(([, v]) => v).map(([k, v]) => (
-                      <div key={k} className="flex justify-between gap-3 py-1.5 text-[14px]" style={{ borderTop: "1px solid #e4ebf3" }}>
-                        <span style={{ color: "#5b6b7c" }}>{k}</span>
-                        <span className="font-medium text-right">{v}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Notizen */}
-                <div>
-                  <label className="block text-[12px] font-bold tracking-[.06em] uppercase mb-2" style={{ color: "#5b6b7c" }}>Notizen</label>
-                  <textarea
-                    value={selected.notes || ""}
-                    onChange={e => setSelected({ ...selected, notes: e.target.value })}
-                    onBlur={() => updateLead(selected.id, { notes: selected.notes })}
-                    rows={4} placeholder="Notizen zur Bewerbung..."
-                    className="w-full rounded-xl px-3.5 py-3 text-[14px] outline-none resize-none transition-all" style={{ border: "2px solid #e4ebf3", background: "#fff" }}
-                  />
-                </div>
-
-                <div className="text-[12px] mt-4" style={{ color: "#5b6b7c" }}>
-                  Eingegangen: {new Date(selected.createdAt).toLocaleString("de-CH")}
-                  {selected.updatedAt && <> · Aktualisiert: {new Date(selected.updatedAt).toLocaleString("de-CH")}</>}
-                </div>
+            <div className="space-y-4 mb-6">
+              <div className="bg-gray-50 rounded-lg p-4">
+                <p className="text-xs text-gray-500 uppercase tracking-wider mb-1">Stelle</p>
+                <p className="text-sm font-medium text-gray-900">{selected.stelle}</p>
               </div>
-            )}
+              {selected.data && Object.entries(selected.data).filter(([, v]) => v).map(([k, v]) => (
+                <div key={k} className="bg-gray-50 rounded-lg p-4">
+                  <p className="text-xs text-gray-500 uppercase tracking-wider mb-1">{k}</p>
+                  <p className="text-sm font-medium text-gray-900">{v}</p>
+                </div>
+              ))}
+              <div className="bg-gray-50 rounded-lg p-4">
+                <p className="text-xs text-gray-500 uppercase tracking-wider mb-1">Score</p>
+                <p className="text-sm font-medium text-gray-900">{selected.score}% ({selected.scoreLabel})</p>
+              </div>
+              <div className="bg-gray-50 rounded-lg p-4">
+                <p className="text-xs text-gray-500 uppercase tracking-wider mb-1">Quelle</p>
+                <p className="text-sm font-medium text-gray-900">{selected.source} / {selected.medium}</p>
+              </div>
+              <div className="bg-gray-50 rounded-lg p-4">
+                <p className="text-xs text-gray-500 uppercase tracking-wider mb-1">Bewerbung eingegangen</p>
+                <p className="text-sm font-medium text-gray-900">{new Date(selected.createdAt).toLocaleString("de-CH")}</p>
+              </div>
+            </div>
+
+            <div className="mb-6">
+              <p className="text-xs text-gray-500 uppercase tracking-wider mb-2">Status ändern</p>
+              <div className="flex flex-wrap gap-2">
+                {(["neu", "kontaktiert", "gespraech", "eingestellt", "abgesagt"] as const).map((s) => (
+                  <button
+                    key={s}
+                    onClick={() => { updateStatus(selected.id, s); setSelected({ ...selected, status: s }); }}
+                    className={`px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-colors ${
+                      selected.status === s
+                        ? STATUS_LABELS[s].color + " ring-2 ring-offset-1 ring-gray-300"
+                        : "bg-gray-100 text-gray-500 hover:bg-gray-200"
+                    }`}
+                  >
+                    {STATUS_LABELS[s].label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <button onClick={() => setSelected(null)} className="w-full bg-gray-100 hover:bg-gray-200 text-gray-700 py-2.5 rounded-lg text-sm font-medium cursor-pointer transition-colors">
+              Schliessen
+            </button>
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -137,3 +137,56 @@ export async function POST(req: Request) {
 
   return NextResponse.json({ success: true, id: lead.id, eventId });
 }
+
+export async function GET(req: Request) {
+  const url = new URL(req.url);
+  const secret = url.searchParams.get("key");
+  if (secret !== "bachmann2024") {
+    return NextResponse.json({ error: "Nicht autorisiert" }, { status: 401 });
+  }
+
+  try {
+    await fs.mkdir(DATA_DIR, { recursive: true });
+    const files = await fs.readdir(DATA_DIR);
+    const leads = await Promise.all(
+      files.filter(f => f.endsWith(".json")).map(async f => {
+        const raw = await fs.readFile(path.join(DATA_DIR, f), "utf-8");
+        return JSON.parse(raw);
+      })
+    );
+    leads.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+    return NextResponse.json(leads);
+  } catch {
+    return NextResponse.json([]);
+  }
+}
+
+export async function PATCH(req: Request) {
+  const url = new URL(req.url);
+  const secret = url.searchParams.get("key");
+  if (secret !== "bachmann2024") {
+    return NextResponse.json({ error: "Nicht autorisiert" }, { status: 401 });
+  }
+
+  const { id, status, notes } = await req.json();
+  if (!id) {
+    return NextResponse.json({ error: "id ist ein Pflichtfeld" }, { status: 400 });
+  }
+
+  try {
+    const files = await fs.readdir(DATA_DIR);
+    const file = files.find(f => f.includes(id) || f === `${id}.json`);
+    if (!file) {
+      return NextResponse.json({ error: "Lead nicht gefunden" }, { status: 404 });
+    }
+
+    const filePath = path.join(DATA_DIR, file);
+    const lead = JSON.parse(await fs.readFile(filePath, "utf-8"));
+    if (status) lead.status = status;
+    if (notes !== undefined) lead.notes = notes;
+    await fs.writeFile(filePath, JSON.stringify(lead, null, 2));
+    return NextResponse.json({ success: true });
+  } catch {
+    return NextResponse.json({ error: "Fehler beim Aktualisieren" }, { status: 500 });
+  }
+}
