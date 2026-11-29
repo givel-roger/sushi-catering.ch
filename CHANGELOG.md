@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.4.0
+- Login mit E-Mail + Passwort statt statischem Zugangscode
+- Passwort vergessen / zurücksetzen per E-Mail (Brevo)
+- Erster Aufruf zeigt Setup-Formular für Admin-Account
+- Sichere check-setup Action (kein Dummy-User mehr)
+- Session-Token-basierte Authentifizierung (7 Tage gültig)
+
 ## v1.0.6
 - Logos grösser und schärfer dargestellt (h-12 Nav, h-14 Footer)
 - Doppelten "Confiserie Bachmann"-Text neben Logos entfernt

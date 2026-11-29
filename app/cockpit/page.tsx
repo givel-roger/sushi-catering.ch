@@ -119,11 +119,11 @@ export default function Cockpit() {
       setView("dashboard");
     } else {
       if (r.error === "E-Mail oder Passwort falsch.") {
-        const setupR = await api({ action: "setup", email: "test@check", name: "test", password: "123456" });
-        if (setupR.error === "Bereits eingerichtet.") {
-          setError(r.error);
-        } else {
+        const sr = await api({ action: "check-setup" });
+        if (sr.needsSetup) {
           setView("setup");
+        } else {
+          setError(r.error);
         }
       } else {
         setError(r.error);

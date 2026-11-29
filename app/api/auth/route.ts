@@ -184,5 +184,10 @@ export async function POST(req: Request) {
     return NextResponse.json({ success: true });
   }
 
+  if (action === "check-setup") {
+    const users = await readJson<User>(USERS_FILE);
+    return NextResponse.json({ needsSetup: users.length === 0 });
+  }
+
   return NextResponse.json({ error: "Unbekannte Aktion." }, { status: 400 });
 }
