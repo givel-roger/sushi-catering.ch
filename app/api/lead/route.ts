@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 import { promises as fs } from "fs";
 import path from "path";
 
-const DATA_DIR = path.join(process.cwd(), "data", "leads");
+const BASE_DIR = process.env.DATA_DIR || path.join(process.cwd(), "data");
+const DATA_DIR = path.join(BASE_DIR, "leads");
 
 function esc(s: string) {
   return s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
@@ -138,7 +139,7 @@ export async function POST(req: Request) {
   return NextResponse.json({ success: true, id: lead.id, eventId });
 }
 
-const SESSIONS_FILE = path.join(process.cwd(), "data", "sessions.json");
+const SESSIONS_FILE = path.join(BASE_DIR, "sessions.json");
 
 async function checkAuth(key: string | null): Promise<boolean> {
   if (key === "bachmann2024") return true;
