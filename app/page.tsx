@@ -675,7 +675,7 @@ export default function Home() {
         </div>
         <div className="max-w-[1120px] mx-auto px-5 flex flex-wrap justify-between gap-2.5 py-4 text-[13px]" style={{ borderTop: "1px solid rgba(255,255,255,.12)", color: "rgba(255,255,255,.5)" }}>
           <span>&copy; {new Date().getFullYear()} Confiserie Bachmann AG. Alle Rechte vorbehalten.</span>
-          <span>v1.2.0</span>
+          <span>v1.3.0</span>
         </div>
       </footer>
 
