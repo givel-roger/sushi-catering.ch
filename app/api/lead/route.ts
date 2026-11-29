@@ -119,18 +119,6 @@ export async function POST(req: Request) {
 
   const promises: Promise<unknown>[] = [];
 
-  promises.push(
-    fetch("https://yorokobi.ch/personal/api/extern/anfrage", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        name, email, phone,
-        typ: `Bewerbung: ${stelle || "Teamleiter Operativer Einkauf"}`,
-        message: `Score: ${score} (${scoreLabel})\n\nErfahrung: ${data?.Erfahrung || "-"}\nFührung: ${data?.["Führungserfahrung"] || "-"}\nSprachen: ${data?.Sprachen || "-"}\nNachricht: ${data?.Nachricht || "-"}\nQuelle: ${data?.Werbequelle || "direkt"} ${data?.Kampagne || ""}`.trim(),
-      }),
-    }).catch(() => {})
-  );
-
   promises.push(capiLeadSenden(req, eventId));
   promises.push(leadMailSenden(lead));
 

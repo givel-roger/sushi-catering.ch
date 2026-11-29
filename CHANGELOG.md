@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.4.2
+- Datenschutz-Fix: Yorokobi-API-Aufruf entfernt — Bewerberdaten werden nicht mehr an fremdes System (yorokobi.ch) gesendet
+- Bewerbungen laufen nur noch über eigene Brevo-Mail + lokale Speicherung
+
 ## v1.4.1
 - Fix: DATA_DIR aus Umgebungsvariable lesen statt process.cwd()
 - Behebt 500-Fehler im standalone Build (Release-Verzeichnis ist read-only)
