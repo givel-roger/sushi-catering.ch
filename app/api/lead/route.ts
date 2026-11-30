@@ -169,7 +169,8 @@ export async function PATCH(req: Request) {
     return NextResponse.json({ error: "Nicht autorisiert" }, { status: 401 });
   }
 
-  const { id, status, notes } = await req.json();
+  const body = await req.json();
+  const { id, status, notes, editName, editEmail, editPhone } = body;
   if (!id) {
     return NextResponse.json({ error: "id ist ein Pflichtfeld" }, { status: 400 });
   }
@@ -185,9 +186,38 @@ export async function PATCH(req: Request) {
     const lead = JSON.parse(await fs.readFile(filePath, "utf-8"));
     if (status) lead.status = status;
     if (notes !== undefined) lead.notes = notes;
+    if (editName !== undefined) lead.name = editName;
+    if (editEmail !== undefined) lead.email = editEmail;
+    if (editPhone !== undefined) lead.phone = editPhone;
     await fs.writeFile(filePath, JSON.stringify(lead, null, 2));
     return NextResponse.json({ success: true });
   } catch {
     return NextResponse.json({ error: "Fehler beim Aktualisieren" }, { status: 500 });
+  }
+}
+
+export async function DELETE(req: Request) {
+  const url = new URL(req.url);
+  const secret = url.searchParams.get("key");
+  if (!(await checkAuth(secret))) {
+    return NextResponse.json({ error: "Nicht autorisiert" }, { status: 401 });
+  }
+
+  const { id } = await req.json();
+  if (!id) {
+    return NextResponse.json({ error: "id ist ein Pflichtfeld" }, { status: 400 });
+  }
+
+  try {
+    const files = await fs.readdir(DATA_DIR);
+    const file = files.find(f => f.includes(id) || f === `${id}.json`);
+    if (!file) {
+      return NextResponse.json({ error: "Lead nicht gefunden" }, { status: 404 });
+    }
+
+    await fs.unlink(path.join(DATA_DIR, file));
+    return NextResponse.json({ success: true });
+  } catch {
+    return NextResponse.json({ error: "Fehler beim Löschen" }, { status: 500 });
   }
 }

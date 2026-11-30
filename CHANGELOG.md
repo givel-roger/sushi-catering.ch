@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.5.0
+- Cockpit komplett überarbeitet: Neue Bewerbungen rot markiert, Statusfilter mit Zählern
+- Detail-Dialog mit allen Infos: Kontaktdaten, Funnel-Daten, Quelle/Medium, Notizen
+- Bearbeiten-Button: Name, E-Mail, Telefon und Notizen direkt im Cockpit ändern
+- Löschen-Button mit Bestätigungsdialog
+- Beschreibungsbox oben erklärt was das Cockpit ist
+- API: DELETE-Endpoint und Edit-Felder (editName, editEmail, editPhone) hinzugefügt
+
 ## v1.4.2
 - Datenschutz-Fix: Yorokobi-API-Aufruf entfernt — Bewerberdaten werden nicht mehr an fremdes System (yorokobi.ch) gesendet
 - Bewerbungen laufen nur noch über eigene Brevo-Mail + lokale Speicherung
