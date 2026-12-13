@@ -40,3 +40,4 @@
   (nicht auf GitHub, kein Log-Eintrag). Beim rsync kurz auf 16.4.5 zurueckgesetzt, NICHT gebaut; Lockfile aus dem laufenden
   Container nach GitHub uebernommen (Commit 0a9a1ae), dann gebaut.
 2026-11-28 14:36 | v2.7.3 | weihnachtsmarkt-luzern.com | Server 8 (65.108.4.141) | Docker OK, Health Check 200, next 16.4.6 im Container, Partner-Logo GSZ verlinkt (gabelstapler-zentrum.ch)
+2026-12-13 14:23 | v2.7.4 | weihnachtsmarkt-luzern.com | Server 8 (65.108.4.141) | Docker OK, Health Check 200, Seite /medien (Medienmitteilung Marc Pircher); kurz danach durch v2.7.5 ersetzt

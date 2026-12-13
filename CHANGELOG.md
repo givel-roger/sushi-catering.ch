@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.7.5
+- Weihnachtssingen mit Marc Pircher (16.12.2026, 18:00) als eigene Rubrik auf der Startseite, mit Foto und Text
+- Ohne Medien-Kontakte; Menüeintrag "Medienmitteilung" entfernt, /medien leitet auf die Startseite weiter
+
 ## v2.7.4
 - Neue Seite /medien: Medienmitteilung "Weihnachtssingen mit Marc Pircher" (16.12.2026, 18:00), mit Foto, ohne Briefkopf/Logos
 - Menü: Eintrag "Medienmitteilung", Seitenkarte ergänzt

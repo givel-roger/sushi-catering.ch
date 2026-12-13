@@ -479,7 +479,6 @@ export default function Home() {
     ["Organisation", "/organisation"],
     ["Häuschenmasse", "/haeuschenmasse"],
     ["Kontakt", "/kontakt"],
-    ["Medienmitteilung", "/medien"],
   ];
 
   return (
@@ -598,6 +597,49 @@ export default function Home() {
       </section>
 
       <TodayProgram />
+
+      {/* ── Weihnachtssingen mit Marc Pircher ── */}
+      <section id="weihnachtssingen" className="py-20 sm:py-28 bg-wine text-foreground">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6">
+          <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-center">
+            <R>
+              <figure>
+                <img
+                  src="/images/kuenstler-marc-pircher.jpg"
+                  alt="Schlagerstar Marc Pircher"
+                  className="w-full h-auto rounded-xl ring-1 ring-foreground/10"
+                />
+                <figcaption className="text-xs text-foreground/40 mt-2">Foto: Marc Pircher</figcaption>
+              </figure>
+            </R>
+            <R>
+              <div>
+                <p className="font-script italic text-burgundy text-xl sm:text-2xl mb-2">
+                  Mittwoch, 16. Dezember 2026, 18:00 Uhr
+                </p>
+                <h2 className="font-display font-bold text-3xl sm:text-4xl leading-tight mb-6">
+                  Schlagerstar Marc Pircher singt mit den Besucherinnen und Besuchern Weihnachtslieder
+                </h2>
+                <p className="text-foreground/60 text-base sm:text-lg leading-relaxed mb-4">
+                  Im Rahmen des reichhaltigen Kulturprogramms des Lozärner Wiehnachtsmärts auf dem
+                  Franziskanerplatz (03. – 21. Dezember 2026) singt der bekannte Schlagerstar Marc Pircher
+                  am Mittwoch, 16. Dezember 2026, 18 Uhr, zusammen mit den Besucherinnen und Besuchern
+                  besinnliche Lieder im Hinblick auf das kommende Weihnachtsfest. Der letztjährige Anlass
+                  war ein grosser Erfolg. Die Organisatoren des Wiehnachtsmärts (IG Luzerner Herbstmesse
+                  und Märkte) wollen damit eine alte Tradition weiterführen: ein offenes Weihnachtssingen
+                  für die Öffentlichkeit.
+                </p>
+                <p className="text-foreground/60 text-base sm:text-lg leading-relaxed">
+                  Wir laden die Öffentlichkeit zum offenen Weihnachtssingen ein – von traditionell bis
+                  modern. Alle, die Freude am Singen haben – ob gross oder klein, jung oder alt – sind
+                  herzlich willkommen und stimmen sich mit uns in die besinnliche Zeit des Jahres ein.
+                  Liederhefte werden den Anwesenden abgegeben.
+                </p>
+              </div>
+            </R>
+          </div>
+        </div>
+      </section>
 
       {/* ── Video ── */}
       <section className="bg-wine-dark py-0">
@@ -1093,7 +1135,7 @@ export default function Home() {
             </Link>
           </div>
 
-          <p className="text-center text-white/25 text-[10px] mt-8">v2.7.4</p>
+          <p className="text-center text-white/25 text-[10px] mt-8">v2.7.5</p>
         </div>
       </footer>
     </div>
