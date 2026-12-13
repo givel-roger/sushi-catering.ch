@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.7.4
+- Neue Seite /medien: Medienmitteilung "Weihnachtssingen mit Marc Pircher" (16.12.2026, 18:00), mit Foto, ohne Briefkopf/Logos
+- Menü: Eintrag "Medienmitteilung", Seitenkarte ergänzt
+
 ## v2.7.3
 - Partner: Logo GSZ GabelStapler-Zentrum verlinkt auf https://gabelstapler-zentrum.ch
 
