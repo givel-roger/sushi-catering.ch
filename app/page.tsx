@@ -44,9 +44,14 @@ export default function Home() {
     phone: "",
     date: "",
     guests: "",
-    typ: "live",
+    typ: "",
+    anlass: "",
+    ort: "",
+    koch: "",
+    budget: "",
     message: "",
   });
+  const [step, setStep] = useState(1);
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
@@ -338,11 +343,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── ANFRAGE ── */}
+      {/* ── ANFRAGE FUNNEL ── */}
       <section id="anfrage" className="border-t border-border bg-surface py-24 sm:py-32">
-        <div className="max-w-[900px] mx-auto px-5 sm:px-10">
+        <div className="max-w-[800px] mx-auto px-5 sm:px-10">
           <FadeIn>
-            <div className="mb-14">
+            <div className="mb-10">
               <p className="text-accent text-sm tracking-[0.3em] uppercase mb-5 font-medium">Anfrage</p>
               <h2 className="font-display text-5xl sm:text-6xl text-foreground mb-4 leading-tight">
                 Ihr Event, unser Sushi.
@@ -355,71 +360,249 @@ export default function Home() {
 
           {sent ? (
             <FadeIn>
-              <div className="py-24 text-center">
-                <p className="font-display text-4xl text-foreground mb-4">Merci!</p>
-                <p className="text-muted text-lg">Wir melden uns bei Ihnen.</p>
+              <div className="py-20 text-center">
+                <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-accent/10 mb-8">
+                  <svg className="w-10 h-10 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
+                </div>
+                <p className="font-display text-4xl text-foreground mb-4">Merci vielmals!</p>
+                <p className="text-muted text-lg max-w-md mx-auto">Wir haben Ihre Anfrage erhalten und melden uns innert 24 Stunden mit einem Vorschlag bei Ihnen.</p>
               </div>
             </FadeIn>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="grid sm:grid-cols-2 gap-5">
-                <div>
-                  <label className="block text-xs font-medium text-muted tracking-wide uppercase mb-2">Name *</label>
-                  <input required type="text" placeholder="Ihr Name"
-                    value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="bg-white border border-border/60 rounded-lg px-5 py-4 text-foreground text-base focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition-all placeholder:text-muted/40 w-full shadow-sm" />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium text-muted tracking-wide uppercase mb-2">E-Mail *</label>
-                  <input required type="email" placeholder="ihre@email.ch"
-                    value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="bg-white border border-border/60 rounded-lg px-5 py-4 text-foreground text-base focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition-all placeholder:text-muted/40 w-full shadow-sm" />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium text-muted tracking-wide uppercase mb-2">Telefon</label>
-                  <input type="tel" placeholder="079 123 45 67"
-                    value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="bg-white border border-border/60 rounded-lg px-5 py-4 text-foreground text-base focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition-all placeholder:text-muted/40 w-full shadow-sm" />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium text-muted tracking-wide uppercase mb-2">Wunschdatum</label>
-                  <input type="text" placeholder="z.B. 15. März 2026"
-                    value={formData.date} onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-                    className="bg-white border border-border/60 rounded-lg px-5 py-4 text-foreground text-base focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition-all placeholder:text-muted/40 w-full shadow-sm" />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium text-muted tracking-wide uppercase mb-2">Anzahl Gäste</label>
-                  <input type="text" placeholder="ca. 30 Personen"
-                    value={formData.guests} onChange={(e) => setFormData({ ...formData, guests: e.target.value })}
-                    className="bg-white border border-border/60 rounded-lg px-5 py-4 text-foreground text-base focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition-all placeholder:text-muted/40 w-full shadow-sm" />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium text-muted tracking-wide uppercase mb-2">Art des Caterings</label>
-                  <div className="relative">
-                    <select value={formData.typ} onChange={(e) => setFormData({ ...formData, typ: e.target.value })}
-                      className="bg-white border border-border/60 rounded-lg px-5 py-4 pr-10 text-foreground text-base focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition-all w-full appearance-none cursor-pointer shadow-sm">
-                      <option value="live">Live Catering (mit Koch)</option>
-                      <option value="catering">Catering (ohne Koch)</option>
-                      <option value="platte">Sushi Platten (ohne Koch)</option>
-                      <option value="workshop">Sushi Workshop</option>
-                      <option value="beratung">Weiss noch nicht — beraten Sie mich</option>
-                    </select>
-                    <svg className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted/60" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" /></svg>
+            <div>
+              {/* Progress */}
+              <div className="flex items-center gap-3 mb-10">
+                {[
+                  { n: 1, label: "Event" },
+                  { n: 2, label: "Catering" },
+                  { n: 3, label: "Kontakt" },
+                ].map((s) => (
+                  <div key={s.n} className="flex items-center gap-3 flex-1">
+                    <div className={`shrink-0 w-9 h-9 rounded-full flex items-center justify-center text-sm font-semibold transition-all duration-300 ${
+                      step > s.n ? "bg-accent text-white" : step === s.n ? "bg-accent text-white shadow-md shadow-accent/30" : "bg-border/40 text-muted/60"
+                    }`}>
+                      {step > s.n ? (
+                        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
+                      ) : s.n}
+                    </div>
+                    <span className={`text-sm font-medium transition-colors hidden sm:block ${step >= s.n ? "text-foreground" : "text-muted/50"}`}>{s.label}</span>
+                    {s.n < 3 && <div className={`flex-1 h-[2px] transition-colors duration-300 ${step > s.n ? "bg-accent" : "bg-border/40"}`} />}
                   </div>
-                </div>
+                ))}
               </div>
-              <div>
-                <label className="block text-xs font-medium text-muted tracking-wide uppercase mb-2">Nachricht</label>
-                <textarea rows={4} placeholder="Erzählen Sie uns von Ihrem Event — Ort, Anlass, besondere Wünsche..."
-                  value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="bg-white border border-border/60 rounded-lg px-5 py-4 text-foreground text-base focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition-all placeholder:text-muted/40 w-full resize-none shadow-sm" />
-              </div>
-              {error && <p className="text-accent text-sm">{error}</p>}
-              <button type="submit" disabled={sending}
-                className="mt-4 bg-accent hover:bg-accent-hover text-white px-12 py-5 text-sm tracking-[0.18em] uppercase transition-all cursor-pointer rounded-lg disabled:opacity-60 shadow-md hover:shadow-lg">
-                {sending ? "Wird gesendet..." : "Anfrage senden"}
-              </button>
-            </form>
+
+              <form onSubmit={handleSubmit}>
+                {/* Step 1: Event */}
+                {step === 1 && (
+                  <div className="space-y-5">
+                    <div className="mb-2">
+                      <h3 className="font-display text-2xl text-foreground mb-1">Erzählen Sie uns von Ihrem Event</h3>
+                      <p className="text-muted text-sm">Was planen Sie? Wir stellen das perfekte Paket zusammen.</p>
+                    </div>
+                    <div>
+                      <label className="block text-xs font-medium text-muted tracking-wide uppercase mb-2">Was für ein Anlass? *</label>
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                        {["Firmenanlass", "Hochzeit", "Geburtstag", "Teambuilding", "Apéro / Empfang", "Anderer Anlass"].map((a) => (
+                          <button type="button" key={a} onClick={() => setFormData({ ...formData, anlass: a })}
+                            className={`px-4 py-3.5 rounded-lg border text-sm font-medium transition-all cursor-pointer ${
+                              formData.anlass === a
+                                ? "border-accent bg-accent/5 text-accent shadow-sm"
+                                : "border-border/50 bg-white text-muted hover:border-accent/40 hover:text-foreground shadow-sm"
+                            }`}>
+                            {a}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="grid sm:grid-cols-2 gap-5">
+                      <div>
+                        <label className="block text-xs font-medium text-muted tracking-wide uppercase mb-2">Wunschdatum</label>
+                        <input type="text" placeholder="z.B. 15. März 2027"
+                          value={formData.date} onChange={(e) => setFormData({ ...formData, date: e.target.value })}
+                          className="bg-white border border-border/60 rounded-lg px-5 py-4 text-foreground text-base focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition-all placeholder:text-muted/40 w-full shadow-sm" />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-medium text-muted tracking-wide uppercase mb-2">Wo findet der Anlass statt?</label>
+                        <input type="text" placeholder="PLZ oder Ort, z.B. 6003 Luzern"
+                          value={formData.ort} onChange={(e) => setFormData({ ...formData, ort: e.target.value })}
+                          className="bg-white border border-border/60 rounded-lg px-5 py-4 text-foreground text-base focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition-all placeholder:text-muted/40 w-full shadow-sm" />
+                      </div>
+                    </div>
+                    <div>
+                      <label className="block text-xs font-medium text-muted tracking-wide uppercase mb-2">Anzahl Gäste *</label>
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        {["8–20", "20–50", "50–100", "100+"].map((g) => (
+                          <button type="button" key={g} onClick={() => setFormData({ ...formData, guests: g })}
+                            className={`px-4 py-3.5 rounded-lg border text-sm font-medium transition-all cursor-pointer ${
+                              formData.guests === g
+                                ? "border-accent bg-accent/5 text-accent shadow-sm"
+                                : "border-border/50 bg-white text-muted hover:border-accent/40 hover:text-foreground shadow-sm"
+                            }`}>
+                            {g} Personen
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="flex justify-end pt-4">
+                      <button type="button"
+                        onClick={() => { if (formData.anlass && formData.guests) setStep(2); }}
+                        className={`px-10 py-4 text-sm tracking-[0.15em] uppercase rounded-lg transition-all cursor-pointer ${
+                          formData.anlass && formData.guests
+                            ? "bg-accent hover:bg-accent-hover text-white shadow-md hover:shadow-lg"
+                            : "bg-border/30 text-muted/50 cursor-not-allowed"
+                        }`}>
+                        Weiter
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Step 2: Catering */}
+                {step === 2 && (
+                  <div className="space-y-5">
+                    <div className="mb-2">
+                      <h3 className="font-display text-2xl text-foreground mb-1">Wie stellen Sie sich das Catering vor?</h3>
+                      <p className="text-muted text-sm">Wir passen unser Angebot an Ihre Vorstellungen an.</p>
+                    </div>
+                    <div>
+                      <label className="block text-xs font-medium text-muted tracking-wide uppercase mb-2">Art des Caterings *</label>
+                      <div className="grid sm:grid-cols-2 gap-3">
+                        {[
+                          { val: "live", label: "Live Catering", desc: "Sushi-Koch vor Ort als Show-Element" },
+                          { val: "catering", label: "Catering (ohne Koch)", desc: "Fertig zubereitetes Sushi, schön angerichtet" },
+                          { val: "platte", label: "Sushi Platten", desc: "Platten geliefert — einfach hinstellen und geniessen" },
+                          { val: "workshop", label: "Sushi Workshop", desc: "Gemeinsam rollen lernen — das perfekte Teambuilding" },
+                        ].map((t) => (
+                          <button type="button" key={t.val} onClick={() => setFormData({ ...formData, typ: t.val })}
+                            className={`px-5 py-4 rounded-lg border text-left transition-all cursor-pointer ${
+                              formData.typ === t.val
+                                ? "border-accent bg-accent/5 shadow-sm"
+                                : "border-border/50 bg-white hover:border-accent/40 shadow-sm"
+                            }`}>
+                            <span className={`block text-sm font-semibold mb-1 ${formData.typ === t.val ? "text-accent" : "text-foreground"}`}>{t.label}</span>
+                            <span className="block text-xs text-muted leading-relaxed">{t.desc}</span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                    {(formData.typ === "live" || formData.typ === "catering" || formData.typ === "") && (
+                      <div>
+                        <label className="block text-xs font-medium text-muted tracking-wide uppercase mb-2">Sushi-Koch als Show-Element?</label>
+                        <div className="grid grid-cols-3 gap-3">
+                          {[
+                            { val: "ja", label: "Ja, unbedingt" },
+                            { val: "vielleicht", label: "Vielleicht" },
+                            { val: "nein", label: "Nein, danke" },
+                          ].map((k) => (
+                            <button type="button" key={k.val} onClick={() => setFormData({ ...formData, koch: k.val })}
+                              className={`px-4 py-3.5 rounded-lg border text-sm font-medium transition-all cursor-pointer ${
+                                formData.koch === k.val
+                                  ? "border-accent bg-accent/5 text-accent shadow-sm"
+                                  : "border-border/50 bg-white text-muted hover:border-accent/40 hover:text-foreground shadow-sm"
+                              }`}>
+                              {k.label}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                    <div>
+                      <label className="block text-xs font-medium text-muted tracking-wide uppercase mb-2">Budget-Vorstellung</label>
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        {["Bis CHF 500", "CHF 500–1500", "CHF 1500–3000", "Über CHF 3000"].map((b) => (
+                          <button type="button" key={b} onClick={() => setFormData({ ...formData, budget: b })}
+                            className={`px-4 py-3.5 rounded-lg border text-sm font-medium transition-all cursor-pointer ${
+                              formData.budget === b
+                                ? "border-accent bg-accent/5 text-accent shadow-sm"
+                                : "border-border/50 bg-white text-muted hover:border-accent/40 hover:text-foreground shadow-sm"
+                            }`}>
+                            {b}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="flex justify-between pt-4">
+                      <button type="button" onClick={() => setStep(1)}
+                        className="px-8 py-4 text-sm tracking-[0.12em] uppercase text-muted hover:text-foreground transition-colors cursor-pointer">
+                        Zurück
+                      </button>
+                      <button type="button"
+                        onClick={() => { if (formData.typ) setStep(3); }}
+                        className={`px-10 py-4 text-sm tracking-[0.15em] uppercase rounded-lg transition-all cursor-pointer ${
+                          formData.typ
+                            ? "bg-accent hover:bg-accent-hover text-white shadow-md hover:shadow-lg"
+                            : "bg-border/30 text-muted/50 cursor-not-allowed"
+                        }`}>
+                        Weiter
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Step 3: Contact */}
+                {step === 3 && (
+                  <div className="space-y-5">
+                    <div className="mb-2">
+                      <h3 className="font-display text-2xl text-foreground mb-1">Fast geschafft — wie erreichen wir Sie?</h3>
+                      <p className="text-muted text-sm">Wir melden uns persönlich mit einem massgeschneiderten Vorschlag.</p>
+                    </div>
+                    <div className="grid sm:grid-cols-2 gap-5">
+                      <div>
+                        <label className="block text-xs font-medium text-muted tracking-wide uppercase mb-2">Name *</label>
+                        <input required type="text" placeholder="Ihr vollständiger Name"
+                          value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                          className="bg-white border border-border/60 rounded-lg px-5 py-4 text-foreground text-base focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition-all placeholder:text-muted/40 w-full shadow-sm" />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-medium text-muted tracking-wide uppercase mb-2">E-Mail *</label>
+                        <input required type="email" placeholder="ihre@email.ch"
+                          value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                          className="bg-white border border-border/60 rounded-lg px-5 py-4 text-foreground text-base focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition-all placeholder:text-muted/40 w-full shadow-sm" />
+                      </div>
+                    </div>
+                    <div>
+                      <label className="block text-xs font-medium text-muted tracking-wide uppercase mb-2">Telefon</label>
+                      <input type="tel" placeholder="079 123 45 67"
+                        value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                        className="bg-white border border-border/60 rounded-lg px-5 py-4 text-foreground text-base focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition-all placeholder:text-muted/40 w-full shadow-sm" />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-medium text-muted tracking-wide uppercase mb-2">Noch etwas, das wir wissen sollten?</label>
+                      <textarea rows={3} placeholder="Besondere Wünsche, Allergien, Fragen..."
+                        value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                        className="bg-white border border-border/60 rounded-lg px-5 py-4 text-foreground text-base focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition-all placeholder:text-muted/40 w-full resize-none shadow-sm" />
+                    </div>
+
+                    {/* Summary */}
+                    <div className="bg-white rounded-lg border border-border/40 p-5 shadow-sm">
+                      <p className="text-xs font-medium text-muted tracking-wide uppercase mb-3">Ihre Angaben</p>
+                      <div className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
+                        <div><span className="text-muted">Anlass:</span> <span className="text-foreground font-medium">{formData.anlass}</span></div>
+                        <div><span className="text-muted">Gäste:</span> <span className="text-foreground font-medium">{formData.guests}</span></div>
+                        {formData.date && <div><span className="text-muted">Datum:</span> <span className="text-foreground font-medium">{formData.date}</span></div>}
+                        {formData.ort && <div><span className="text-muted">Ort:</span> <span className="text-foreground font-medium">{formData.ort}</span></div>}
+                        <div><span className="text-muted">Catering:</span> <span className="text-foreground font-medium">{
+                          { live: "Live Catering", catering: "Catering (ohne Koch)", platte: "Sushi Platten", workshop: "Workshop", beratung: "Beratung" }[formData.typ] || formData.typ
+                        }</span></div>
+                        {formData.budget && <div><span className="text-muted">Budget:</span> <span className="text-foreground font-medium">{formData.budget}</span></div>}
+                      </div>
+                    </div>
+
+                    {error && <p className="text-accent text-sm">{error}</p>}
+                    <div className="flex justify-between pt-4">
+                      <button type="button" onClick={() => setStep(2)}
+                        className="px-8 py-4 text-sm tracking-[0.12em] uppercase text-muted hover:text-foreground transition-colors cursor-pointer">
+                        Zurück
+                      </button>
+                      <button type="submit" disabled={sending || !formData.name || !formData.email}
+                        className="px-12 py-4 text-sm tracking-[0.15em] uppercase rounded-lg bg-accent hover:bg-accent-hover text-white shadow-md hover:shadow-lg transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                        {sending ? "Wird gesendet..." : "Anfrage absenden"}
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </form>
+            </div>
           )}
         </div>
       </section>
@@ -443,7 +626,7 @@ export default function Home() {
             </div>
           </div>
           <div className="border-t border-border pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-muted/50">
-            <p>© {new Date().getFullYear()} Yorokobi AG · <span className="text-muted/30">v1.5.0</span></p>
+            <p>© {new Date().getFullYear()} Yorokobi AG · <span className="text-muted/30">v2.0.0</span></p>
             <div className="flex gap-6">
               <Link href="/impressum" className="hover:text-foreground transition-colors">Impressum</Link>
               <Link href="/datenschutz" className="hover:text-foreground transition-colors">Datenschutz</Link>

@@ -6,7 +6,7 @@ export async function POST(req: Request) {
   try {
     const data = await req.json();
 
-    const { name, email, phone, date, guests, typ, message } = data;
+    const { name, email, phone, date, guests, typ, anlass, ort, koch, budget, message } = data;
     if (!name || !email) {
       return NextResponse.json({ error: "Name und E-Mail sind Pflichtfelder." }, { status: 400 });
     }
@@ -19,6 +19,14 @@ export async function POST(req: Request) {
       beratung: "Noch offen — Beratung gewünscht",
     };
 
+    const details = [
+      anlass ? `Anlass: ${anlass}` : "",
+      ort ? `Ort: ${ort}` : "",
+      koch ? `Sushi-Koch als Show: ${koch}` : "",
+      budget ? `Budget: ${budget}` : "",
+      message || "",
+    ].filter(Boolean).join("\n");
+
     const res = await fetch(YOROKOBI_API, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -29,7 +37,7 @@ export async function POST(req: Request) {
         date: date || "",
         guests: guests || "",
         typ: typLabels[typ] || typ || "",
-        message: message || "",
+        message: details,
       }),
     });
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## v2.0.0
+- Formular komplett als 3-Schritt-Funnel neu gebaut
+- Schritt 1: Event-Details (Anlass, Datum, Ort, Gästeanzahl)
+- Schritt 2: Catering-Wünsche (Art, Sushi-Koch als Show, Budget)
+- Schritt 3: Kontaktdaten mit Zusammenfassung
+- Klickbare Auswahl-Buttons statt Dropdowns/Textfelder
+- Fortschrittsanzeige mit Schritten
+- Alle neuen Felder werden an Yorokobi Portal API weitergeleitet
+
 ## v1.5.0
 - Formular komplett neu gestaltet: Labels über Feldern, abgerundete Felder, sanfte Schatten
 - Bessere Placeholder-Texte, Hover- und Focus-Effekte
