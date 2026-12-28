@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.5.0
+- Formular komplett neu gestaltet: Labels über Feldern, abgerundete Felder, sanfte Schatten
+- Bessere Placeholder-Texte, Hover- und Focus-Effekte
+- Button mit Schatten und Hover-Effekt
+
 ## v1.4.3 (2026-11-06)
 ### Sicherheit
 - **next von 16.2.1 auf 16.4.5 angehoben.** 16.2.1 war kritisch gemeldet, darunter eine ohne Anmeldung ausnutzbare Codeausfuehrung in der Bildoptimierung und mehrere Umgehungen der Middleware. Kein Hauptversionswechsel.

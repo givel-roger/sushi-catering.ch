@@ -361,41 +361,62 @@ export default function Home() {
               </div>
             </FadeIn>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-8">
-              <div className="grid sm:grid-cols-2 gap-8">
-                <input required type="text" placeholder="Name *"
-                  value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="bg-white border-b-2 border-border px-0 py-4 text-foreground text-base focus:outline-none focus:border-accent transition-colors placeholder:text-muted/50 w-full" />
-                <input required type="email" placeholder="E-Mail *"
-                  value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="bg-white border-b-2 border-border px-0 py-4 text-foreground text-base focus:outline-none focus:border-accent transition-colors placeholder:text-muted/50 w-full" />
-                <input type="tel" placeholder="Telefon"
-                  value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  className="bg-white border-b-2 border-border px-0 py-4 text-foreground text-base focus:outline-none focus:border-accent transition-colors placeholder:text-muted/50 w-full" />
-                <input type="text" placeholder="Datum (z.B. 15. März 2025)"
-                  value={formData.date} onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-                  className="bg-white border-b-2 border-border px-0 py-4 text-foreground text-base focus:outline-none focus:border-accent transition-colors placeholder:text-muted/50 w-full" />
-                <input type="text" placeholder="Anzahl Gäste"
-                  value={formData.guests} onChange={(e) => setFormData({ ...formData, guests: e.target.value })}
-                  className="bg-white border-b-2 border-border px-0 py-4 text-foreground text-base focus:outline-none focus:border-accent transition-colors placeholder:text-muted/50 w-full" />
-                <div className="relative">
-                <select value={formData.typ} onChange={(e) => setFormData({ ...formData, typ: e.target.value })}
-                  className="bg-white border-b-2 border-border px-0 py-4 pr-8 text-foreground text-base focus:outline-none focus:border-accent transition-colors w-full appearance-none cursor-pointer">
-                  <option value="live">Live Catering (mit Koch)</option>
-                  <option value="catering">Catering (ohne Koch)</option>
-                  <option value="platte">Sushi Platten (ohne Koch)</option>
-                  <option value="workshop">Sushi Workshop</option>
-                  <option value="beratung">Weiss noch nicht — beraten Sie mich</option>
-                </select>
-                <svg className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 w-5 h-5 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" /></svg>
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <div className="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label className="block text-xs font-medium text-muted tracking-wide uppercase mb-2">Name *</label>
+                  <input required type="text" placeholder="Ihr Name"
+                    value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    className="bg-white border border-border/60 rounded-lg px-5 py-4 text-foreground text-base focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition-all placeholder:text-muted/40 w-full shadow-sm" />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-muted tracking-wide uppercase mb-2">E-Mail *</label>
+                  <input required type="email" placeholder="ihre@email.ch"
+                    value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    className="bg-white border border-border/60 rounded-lg px-5 py-4 text-foreground text-base focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition-all placeholder:text-muted/40 w-full shadow-sm" />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-muted tracking-wide uppercase mb-2">Telefon</label>
+                  <input type="tel" placeholder="079 123 45 67"
+                    value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    className="bg-white border border-border/60 rounded-lg px-5 py-4 text-foreground text-base focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition-all placeholder:text-muted/40 w-full shadow-sm" />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-muted tracking-wide uppercase mb-2">Wunschdatum</label>
+                  <input type="text" placeholder="z.B. 15. März 2026"
+                    value={formData.date} onChange={(e) => setFormData({ ...formData, date: e.target.value })}
+                    className="bg-white border border-border/60 rounded-lg px-5 py-4 text-foreground text-base focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition-all placeholder:text-muted/40 w-full shadow-sm" />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-muted tracking-wide uppercase mb-2">Anzahl Gäste</label>
+                  <input type="text" placeholder="ca. 30 Personen"
+                    value={formData.guests} onChange={(e) => setFormData({ ...formData, guests: e.target.value })}
+                    className="bg-white border border-border/60 rounded-lg px-5 py-4 text-foreground text-base focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition-all placeholder:text-muted/40 w-full shadow-sm" />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-muted tracking-wide uppercase mb-2">Art des Caterings</label>
+                  <div className="relative">
+                    <select value={formData.typ} onChange={(e) => setFormData({ ...formData, typ: e.target.value })}
+                      className="bg-white border border-border/60 rounded-lg px-5 py-4 pr-10 text-foreground text-base focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition-all w-full appearance-none cursor-pointer shadow-sm">
+                      <option value="live">Live Catering (mit Koch)</option>
+                      <option value="catering">Catering (ohne Koch)</option>
+                      <option value="platte">Sushi Platten (ohne Koch)</option>
+                      <option value="workshop">Sushi Workshop</option>
+                      <option value="beratung">Weiss noch nicht — beraten Sie mich</option>
+                    </select>
+                    <svg className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted/60" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" /></svg>
+                  </div>
                 </div>
               </div>
-              <textarea rows={4} placeholder="Was dürfen wir wissen?"
-                value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                className="bg-white border-b-2 border-border px-0 py-4 text-foreground text-base focus:outline-none focus:border-accent transition-colors placeholder:text-muted/50 w-full resize-none" />
+              <div>
+                <label className="block text-xs font-medium text-muted tracking-wide uppercase mb-2">Nachricht</label>
+                <textarea rows={4} placeholder="Erzählen Sie uns von Ihrem Event — Ort, Anlass, besondere Wünsche..."
+                  value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  className="bg-white border border-border/60 rounded-lg px-5 py-4 text-foreground text-base focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition-all placeholder:text-muted/40 w-full resize-none shadow-sm" />
+              </div>
               {error && <p className="text-accent text-sm">{error}</p>}
               <button type="submit" disabled={sending}
-                className="mt-6 bg-accent hover:bg-accent-hover text-white px-12 py-5 text-sm tracking-[0.18em] uppercase transition-colors cursor-pointer rounded-sm disabled:opacity-60">
+                className="mt-4 bg-accent hover:bg-accent-hover text-white px-12 py-5 text-sm tracking-[0.18em] uppercase transition-all cursor-pointer rounded-lg disabled:opacity-60 shadow-md hover:shadow-lg">
                 {sending ? "Wird gesendet..." : "Anfrage senden"}
               </button>
             </form>
@@ -422,7 +443,7 @@ export default function Home() {
             </div>
           </div>
           <div className="border-t border-border pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-muted/50">
-            <p>© {new Date().getFullYear()} Yorokobi AG · <span className="text-muted/30">v1.4.3</span></p>
+            <p>© {new Date().getFullYear()} Yorokobi AG · <span className="text-muted/30">v1.5.0</span></p>
             <div className="flex gap-6">
               <Link href="/impressum" className="hover:text-foreground transition-colors">Impressum</Link>
               <Link href="/datenschutz" className="hover:text-foreground transition-colors">Datenschutz</Link>
