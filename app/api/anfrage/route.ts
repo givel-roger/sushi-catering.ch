@@ -38,6 +38,7 @@ export async function POST(req: Request) {
         guests: guests || "",
         typ: typLabels[typ] || typ || "",
         message: details,
+        quelle: "sushi-catering.ch",
       }),
     });
 
