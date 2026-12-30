@@ -107,7 +107,7 @@ export default function Impressum() {
             </div>
           </div>
           <div className="border-t border-border pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-muted/50">
-            <p>© {new Date().getFullYear()} Yorokobi AG · <span className="text-muted/30">v1.4.3</span></p>
+            <p>© {new Date().getFullYear()} Yorokobi AG · <span className="text-muted/30">v2.0.0</span></p>
             <div className="flex gap-6">
               <Link href="/impressum" className="text-foreground">Impressum</Link>
               <Link href="/datenschutz" className="hover:text-foreground transition-colors">Datenschutz</Link>
