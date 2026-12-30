@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.4.3
+- Impressum + Datenschutz: Header und Footer wie Startseite (Navigation, Logo grösser, Firmeninfos im Footer)
+
 ## v1.4.2
 - Überall "Yorokobi AG" korrekt geschrieben (Impressum, Datenschutz, Footer)
 - Datenschutz-Seite: Adresse und E-Mail aktualisiert
